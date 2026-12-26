@@ -3620,7 +3620,7 @@
         <section class="quote-intro" id="welcome">
             <div class="narrow reveal">
                 <div class="rule">❦</div>
-                <p>With immense joy, we invite you to celebrate this special occasion with us. Your presence, love, and blessings will make this celebration truly memorable.</p>
+                <p>असीम हर्ष के साथ हम आपको इस विशेष अवसर पर सादर आमंत्रित करते हैं। आपका स्नेह और आशीर्वाद हमारे इस उत्सव को सदा के लिए स्मरणीय बना देगा।</p>
             </div>
         </section>
         <section class="couple">
@@ -3659,7 +3659,7 @@
                     </figure>
                     <div class="cf-names">
                         <h3><span>Nilesh</span> <span class="cf-amp">&amp;</span> <span>Komal</span></h3>
-                        <div class="cf-sep" aria-hidden="true"><i></i><svg viewBox="0 0 40 16" width="40" height="16"><path d="M20 1 L27 8 L20 15 L13 8Z" fill="none" stroke="#b98d48" stroke-width="1.2"/><circle cx="20" cy="8" r="2" fill="#b98d48"/><circle cx="5" cy="8" r="1.6" fill="#d9b266"/><circle cx="35" cy="8" r="1.6" fill="#d9b266"/></svg><i></i></div>
+                        <!-- <div class="cf-sep" aria-hidden="true"><i></i><svg viewBox="0 0 40 16" width="40" height="16"><path d="M20 1 L27 8 L20 15 L13 8Z" fill="none" stroke="#b98d48" stroke-width="1.2"/><circle cx="20" cy="8" r="2" fill="#b98d48"/><circle cx="5" cy="8" r="1.6" fill="#d9b266"/><circle cx="35" cy="8" r="1.6" fill="#d9b266"/></svg><i></i></div> -->
                     </div>
                 </div>
                 <p class="quote reveal">“Two hearts, one beautiful journey — tied with a sacred thread and a garland of jasmine.”</p>
@@ -4287,7 +4287,7 @@
  for(var c2=0;c2<10;c2++){var a2=c2*Math.PI/5;core+='<circle cx="'+(8.5*Math.cos(a2)).toFixed(1)+'" cy="'+(8.5*Math.sin(a2)).toFixed(1)+'" r="1.5" fill="#8e5f20"/>';}
  var tassel='<svg class="tassel" viewBox="0 0 34 74" aria-hidden="true"><g fill="none" stroke="#b9893f" stroke-width="1"><path d="M17 0V52"/><path d="M17 0L7 38"/><path d="M17 0L27 38"/></g><g fill="#fffdf6" stroke="#dcc49a" stroke-width=".6"><circle cx="17" cy="24" r="3"/><circle cx="17" cy="34" r="3"/><circle cx="17" cy="44" r="3"/><circle cx="12" cy="20" r="2.6"/><circle cx="9.5" cy="29" r="2.6"/><circle cx="22" cy="20" r="2.6"/><circle cx="24.5" cy="29" r="2.6"/></g><g fill="#d9a441" stroke="#8e5f20" stroke-width=".6"><path d="M17 50c-5 4-6 10-6 13h12c0-3-1-9-6-13z"/><path d="M7 37c-3.5 3-4.5 7-4.5 9.500h9c0-2.500-1-6.500-4.500-9.500z"/><path d="M27 37c-3.5 3-4.5 7-4.5 9.500h9c0-2.500-1-6.500-4.500-9.500z"/></g><circle cx="17" cy="66" r="2" fill="#8e5f20"/></svg>';
  var hang=el('hang','<div class="garland"></div>'+tassel+'<svg class="flower" viewBox="-100 -100 200 200" aria-hidden="true">'+defs+'<circle class="glow" r="150" fill="url(#bfGlow)"/><circle class="halo" r="106" fill="none" stroke="#bd9552" stroke-width="2.2" stroke-linecap="round" stroke-dasharray=".1 8.2"/>'+svg+core+'</svg>');
- var greet=el('greet','<b lang="hi">पधारो सा</b><i lang="hi">कछावा परिवार आपका हार्दिक स्वागत करता है।</i><span>Please come and bless us with your presence</span>');
+ var greet=el('greet','<b lang="hi">पधारो सा</b><i lang="hi">कच्छावा परिवार आपका हार्दिक स्वागत करता है।</i><span>Please come and bless us with your presence</span>');
  var shades=[['#fbd0d6','#d4607c'],['#fff0ea','#ec9dab'],['#ffd98a','#f29a2e'],['#fffaf0','#f0cf8a'],['#fbd0d6','#d4607c'],['#ffc078','#ea7a2a'],['#fff0ea','#ec9dab'],['#c9506f','#812a43']];
  var loose=[];
  for(var i=0;i<110;i++){var p=el('loose'),sh=shades[i%shades.length];p.style.background='linear-gradient(155deg,'+sh[0]+','+sh[1]+')';p.style.borderRadius=i%3?'55% 55% 50% 50%/70% 70% 30% 30%':'0 100% 0 100%';stage.appendChild(p);loose.push(p);}
@@ -4299,19 +4299,22 @@
  function fit(){slots.forEach(function(s){var c=s.firstChild;c.style.transform='';var k=Math.min(1,s.clientHeight/c.offsetHeight);c.style.transform='scale('+k+')';});}
  ScrollTrigger.addEventListener('refresh',fit);
 
- var flower=hang.querySelector('.flower'),petals=hang.querySelectorAll('.petal'),extras=hang.querySelectorAll('.glow,.halo'),dotEls=stage.querySelectorAll('.bloom-dots i'),cur=-1;
- var tl=gsap.timeline({defaults:{ease:'none'},onUpdate:function(){var k=Math.max(0,Math.min(n-1,Math.floor(tl.time())));if(k!==cur){cur=k;dotEls.forEach(function(e,j){e.classList.toggle('on',j===k);});}},scrollTrigger:{trigger:stage,start:'top top',end:function(){return '+='+innerHeight*(n+6)*.65;},pin:true,scrub:.8,invalidateOnRefresh:true}});
- gsap.set(slots,{autoAlpha:0});gsap.set(greet,{autoAlpha:0,y:30});gsap.set(loose,{autoAlpha:0});
+ var flower=hang.querySelector('.flower'),petals=hang.querySelectorAll('.petal'),extras=hang.querySelectorAll('.glow,.halo'),dotEls=stage.querySelectorAll('.bloom-dots i'),cur=-1,snapTimes=[];
+ function setDot(k){if(k===cur)return;cur=k;dotEls.forEach(function(e,j){e.classList.toggle('on',j===k);});}
+ var tl=gsap.timeline({defaults:{ease:'none'},onUpdate:function(){setDot(Math.max(0,Math.min(n-1,Math.round(tl.time()))));},scrollTrigger:{trigger:stage,start:'top top',end:function(){return '+='+innerHeight*(n+6)*.65;},pin:true,scrub:.35,invalidateOnRefresh:true,snap:{snapTo:function(v){var dur=tl.duration(),t=v*dur,best=snapTimes[0],dist=Math.abs(t-best);for(var j=1;j<snapTimes.length;j++){var dd=Math.abs(t-snapTimes[j]);if(dd<dist){dist=dd;best=snapTimes[j];}}return best/dur;},duration:{min:.25,max:.45},delay:.08,ease:'power2.inOut',directional:false,inertia:false}}});
+ gsap.set(slots,{autoAlpha:0});gsap.set(slots[0],{autoAlpha:1,y:0});gsap.set(greet,{autoAlpha:0,y:30});gsap.set(loose,{autoAlpha:0});
  gsap.set(petals,{scale:.42,rotation:62,svgOrigin:'0 0'});gsap.set(extras,{autoAlpha:0,svgOrigin:'0 0'});
+ setDot(0);
  tl.fromTo(hang,{x:railX,y:46},{x:railX,y:function(){return H()*.82;},duration:n},0)
    .fromTo(flower,{rotation:-20},{rotation:340,duration:n},0);
  slots.forEach(function(s,i){
-  tl.fromTo(s,{autoAlpha:0,y:80},{autoAlpha:1,y:0,duration:.3,immediateRender:false},i);
-  tl.to(s,{autoAlpha:0,y:-80,duration:.25},i+(i===n-1?1:.75));
+  if(i>0)tl.fromTo(s,{autoAlpha:0,y:80},{autoAlpha:1,y:0,duration:.3,immediateRender:false},i-.65);
+  if(i<n-1)tl.to(s,{autoAlpha:0,y:-80,duration:.3},i+.35);
  });
  tl.to(hang,{x:function(){return W()/2;},y:function(){return H()*.42;},duration:1,ease:'power1.inOut'},n+1)
-   .to('.bloom-head',{autoAlpha:0,duration:.5},n+1)
-   .to(hang.querySelector('.tassel'),{autoAlpha:0,duration:.4},n+1)
+  .to('.bloom-head',{autoAlpha:0,duration:.5},n+1)
+  .to(slots[n-1],{autoAlpha:0,y:-60,duration:.5},n+1)
+  .to(hang.querySelector('.tassel'),{autoAlpha:0,duration:.4},n+1)
    .to(flower,{scale:function(){return Math.min(W(),H()*.75)*.6/84;},rotation:360,duration:1},n+1)
    .to(petals,{scale:1,rotation:0,duration:1.6,stagger:{amount:.6,from:'end'},ease:'power1.out'},n+1.6)
    .to(extras,{autoAlpha:1,duration:1.2},n+2)
@@ -4325,6 +4328,8 @@
    {x:function(){return x*W();},y:function(){return y*H();},scale:sc,rotation:Math.random()*720-360,autoAlpha:.92,duration:1.4,ease:'power2.out',immediateRender:false},n+4.7+Math.random()*.25);
  });
  tl.to({},{duration:.5});
+ for(var p=0;p<n;p++)snapTimes.push(p);
+ snapTimes.push(n+3.7,tl.duration());
 
  var t;new ResizeObserver(function(){clearTimeout(t);t=setTimeout(function(){ScrollTrigger.refresh();},200);}).observe(document.getElementById('invitation'));
  addEventListener('load',function(){ScrollTrigger.refresh();});
