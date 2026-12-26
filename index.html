@@ -4301,19 +4301,19 @@
 
  var flower=hang.querySelector('.flower'),petals=hang.querySelectorAll('.petal'),extras=hang.querySelectorAll('.glow,.halo'),dotEls=stage.querySelectorAll('.bloom-dots i'),cur=-1,snapTimes=[];
  function setDot(k){if(k===cur)return;cur=k;dotEls.forEach(function(e,j){e.classList.toggle('on',j===k);});}
- var tl=gsap.timeline({defaults:{ease:'none'},onUpdate:function(){setDot(Math.max(0,Math.min(n-1,Math.round(tl.time()))));},scrollTrigger:{trigger:stage,start:'top top',end:function(){return '+='+innerHeight*(n+6)*.65;},pin:true,scrub:.35,invalidateOnRefresh:true,snap:{snapTo:function(v){var dur=tl.duration(),t=v*dur,best=snapTimes[0],dist=Math.abs(t-best);for(var j=1;j<snapTimes.length;j++){var dd=Math.abs(t-snapTimes[j]);if(dd<dist){dist=dd;best=snapTimes[j];}}return best/dur;},duration:{min:.25,max:.45},delay:.08,ease:'power2.inOut',directional:false,inertia:false}}});
+ var tl=gsap.timeline({defaults:{ease:'none'},onUpdate:function(){setDot(Math.max(0,Math.min(n-1,Math.round(tl.time()))));},scrollTrigger:{trigger:stage,start:'top top',end:function(){return '+='+innerHeight*(n+6)*.65;},pin:true,scrub:.3,invalidateOnRefresh:true,snap:{snapTo:function(v){var dur=tl.duration(),t=v*dur,best=snapTimes[0],dist=Math.abs(t-best);for(var j=1;j<snapTimes.length;j++){var dd=Math.abs(t-snapTimes[j]);if(dd<dist){dist=dd;best=snapTimes[j];}}return best/dur;},duration:.75,delay:.15,ease:'power2.out',directional:false,inertia:false}}});
  gsap.set(slots,{autoAlpha:0});gsap.set(slots[0],{autoAlpha:1,y:0});gsap.set(greet,{autoAlpha:0,y:30});gsap.set(loose,{autoAlpha:0});
  gsap.set(petals,{scale:.42,rotation:62,svgOrigin:'0 0'});gsap.set(extras,{autoAlpha:0,svgOrigin:'0 0'});
  setDot(0);
  tl.fromTo(hang,{x:railX,y:46},{x:railX,y:function(){return H()*.82;},duration:n},0)
    .fromTo(flower,{rotation:-20},{rotation:340,duration:n},0);
  slots.forEach(function(s,i){
-  if(i>0)tl.fromTo(s,{autoAlpha:0,y:80},{autoAlpha:1,y:0,duration:.3,immediateRender:false},i-.65);
-  if(i<n-1)tl.to(s,{autoAlpha:0,y:-80,duration:.3},i+.35);
+  if(i>0)tl.fromTo(s,{autoAlpha:0,y:70},{autoAlpha:1,y:0,duration:.5,ease:'sine.inOut',immediateRender:false},i-.75);
+  if(i<n-1)tl.to(s,{autoAlpha:0,y:-70,duration:.5,ease:'sine.inOut'},i+.25);
  });
  tl.to(hang,{x:function(){return W()/2;},y:function(){return H()*.42;},duration:1,ease:'power1.inOut'},n+1)
   .to('.bloom-head',{autoAlpha:0,duration:.5},n+1)
-  .to(slots[n-1],{autoAlpha:0,y:-60,duration:.5},n+1)
+  .to(slots[n-1],{autoAlpha:0,y:-60,duration:.6,ease:'sine.inOut'},n+1)
   .to(hang.querySelector('.tassel'),{autoAlpha:0,duration:.4},n+1)
    .to(flower,{scale:function(){return Math.min(W(),H()*.75)*.6/84;},rotation:360,duration:1},n+1)
    .to(petals,{scale:1,rotation:0,duration:1.6,stagger:{amount:.6,from:'end'},ease:'power1.out'},n+1.6)
