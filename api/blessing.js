@@ -3,10 +3,10 @@ import { MongoClient } from "mongodb";
 let cached = globalThis._mongoClientPromise;
 
 async function getClient() {
-  const uri = process.env.MONGODB_URI;
+  const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
   if (!uri) throw new Error("MONGODB_URI is not set");
   if (!cached) {
-    cached = new MongoClient(uri).connect();
+    cached = new MongoClient(uri, { serverSelectionTimeoutMS: 8000 }).connect();
     globalThis._mongoClientPromise = cached;
   }
   return cached;
@@ -37,6 +37,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error("blessing save failed", err);
-    return res.status(500).json({ error: "Could not save blessing" });
+    const reason = String(err && err.message || "unknown").replace(/mongodb(\+srv)?:\/\/[^\s]+/gi, "mongodb://***");
+    return res.status(500).json({ error: "Could not save blessing", reason });
   }
 }
