@@ -736,13 +736,41 @@
         }
 
         .event-mehndi {
-            background: #f4faef;
-            border-color: #cfe3c2
+            background: #fff1f6;
+            border-color: #f0c7d6
         }
 
         .event-haldi {
-            background: #f5fbff;
-            border-color: #cfe8f8
+            background: #edf7ff;
+            border-color: #cfe4f7
+        }
+
+        .event-sangeet {
+            background: #1f1a1a;
+            border-color: #6f5a3a;
+            color: #f6efe6
+        }
+
+        .event-sangeet h3,
+        .event-sangeet p,
+        .event-sangeet b {
+            color: #f6efe6
+        }
+
+        .event-sangeet .event-note {
+            color: #eadfce
+        }
+
+        .event.event-sangeet .actions a,
+        .event.event-sangeet .actions button {
+            background: #2b2423;
+            color: #f6efe6;
+            border-color: #8a7356
+        }
+
+        .event.event-sangeet .actions .map-link {
+            background: linear-gradient(180deg, #ead39a, #d2a456);
+            color: #2a1a12
         }
 
         .event-art {
@@ -2665,13 +2693,18 @@
         }
 
         .event.event-carnival {
-            --card-tint: #d8cc7a;
-            background: linear-gradient(180deg, #fbf8e6, #d8cc7a)
+            --card-tint: #b9dcf2;
+            background: linear-gradient(180deg, #f3faff, #b9dcf2)
         }
 
         .event.event-mehndi {
-            --card-tint: #b7d9a3;
-            background: linear-gradient(180deg, #f5fbf1, #b7d9a3)
+            --card-tint: #f3bfd2;
+            background: linear-gradient(180deg, #fff5f8, #f3bfd2)
+        }
+
+        .event.event-sangeet {
+            --card-tint: #2a2321;
+            background: linear-gradient(180deg, #3a3230, #1a1616)
         }
 
         .event.event-nikasi {
@@ -2685,7 +2718,8 @@
         }
 
         .event.event-vinayak {
-            --card-tint: #f9e3d5
+            --card-tint: #f3d36f;
+            background: linear-gradient(180deg, #fff9dc, #f3d36f)
         }
 
         .event:nth-child(even) .event-art {
@@ -4085,7 +4119,7 @@ html,body{overflow-x:clip}
                     <article class="event reveal event-haldi event-carnival">
                         <div class="event-art event-art-2"><img class="event-illustration" src="https://res.cloudinary.com/dlqqqvcbh/image/upload/f_auto,q_auto/v1798343076/haldi.jpg" alt="Carnival personalized caricature" loading="lazy" decoding="async"></div>
                         <div class="event-body">
-                            <h3>Carnival (हल्दी)</h3>
+                            <h3>Carnival (Haldi)</h3>
                             <p class="event-note">A splash of colours, endless laughter and joyful moments as we celebrate the magic of togetherness.</p><p class="event-note"><b>Theme:</b> Sky blue</p>
                             <div class="details">
                                 <p><b>Date</b> Mon, 25 Jan 2027</p>
@@ -4111,7 +4145,7 @@ html,body{overflow-x:clip}
                         </div>
                     </article>
 
-                    <article class="event reveal">
+                    <article class="event reveal event-sangeet">
                         <div class="event-art event-art-4"><img class="event-illustration" src="https://res.cloudinary.com/dlqqqvcbh/image/upload/f_auto,q_auto/v1798343075/sangeet.png"
                                 alt="Sangeet personalized caricature" loading="lazy" decoding="async"></div>
                         <div class="event-body">
@@ -4576,8 +4610,10 @@ const audio = $("backgroundMusic");
    card.classList.remove('reveal','pending');
    var tint=tints[i%tints.length];
    if(card.classList.contains('event-baan'))tint='#ffe89e';
-   else if(card.classList.contains('event-mehndi'))tint='#b7d9a3';
-   else if(card.classList.contains('event-carnival'))tint='#d8cc7a';
+   else if(card.classList.contains('event-mehndi'))tint='#f3bfd2';
+   else if(card.classList.contains('event-carnival'))tint='#b9dcf2';
+   else if(card.classList.contains('event-vinayak'))tint='#f3d36f';
+   else if(card.classList.contains('event-sangeet'))tint='#2a2321';
    card.style.setProperty('--card-tint',tint);
   card.querySelectorAll('img').forEach(function(im){im.loading='eager';});
   var s=el('slot');s.appendChild(card);stage.appendChild(s);return s;
