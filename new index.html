@@ -4840,16 +4840,16 @@ function measure(){
  var vh=window.innerHeight;
  pinTop=Math.min(0,vh-pin.offsetHeight);
  pin.style.top=pinTop+'px';
- if(window.innerWidth!==lastW){lastW=window.innerWidth;distance=Math.round(vh*0.2)}
+ if(window.innerWidth!==lastW){lastW=window.innerWidth;distance=Math.round(vh*(window.innerWidth<900?1.15:0.55))}
  track.style.height=(pin.offsetHeight+distance)+'px';
 }
 function progress(){
  if(!story||engaged||booked)return 1;
- return Math.max(0,Math.min(1,(pinTop-track.getBoundingClientRect().top)/(distance*.85)));
+ return Math.max(0,Math.min(1,(pinTop-track.getBoundingClientRect().top)/(distance*.92)));
 }
 function frame(){
  ticking=false;
- var p=progress(),up=smooth((p-.14)/.3),open=smooth((p-.46)/.48),deg=open*180;
+ var p=progress(),up=smooth((p-.05)/.35),open=smooth((p-.32)/.62),deg=open*180;
  section.style.setProperty('--in',up.toFixed(3));
  section.style.setProperty('--open',open.toFixed(4));
  lid.style.zIndex=deg>90?1:5;
