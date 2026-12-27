@@ -1,0 +1,6 @@
+.env
+.env.local
+.env.*.local
+node_modules/
+tmp_rsvp.txt
+tmp_rsvp_section.txt
