@@ -4840,7 +4840,7 @@ var shapes={
 var defs=document.createElement('div');
 defs.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true">'+Object.keys(shapes).map(function(k){return '<symbol id="fl-'+k+'" viewBox="-20 -20 40 40" overflow="visible">'+shapes[k]+'</symbol>'}).join('')+'</svg>';
 section.appendChild(defs.firstChild);
-function fl(name,x,y,size,turn){return '<use href="#fl-'+name+'" x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'"'+(turn?' transform="rotate('+turn+' '+x+' '+y+')"':'')+'/>'}
+function fl(name,x,y,size,turn){return '<use xlink:href="#fl-'+name+'" href="#fl-'+name+'" x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'"'+(turn?' transform="rotate('+turn+' '+x+' '+y+')"':'')+'/>'}
 function icon(name,size,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 40 40" width="'+size+'" height="'+size+'" aria-hidden="true">'+fl(name,20,20,40)+'</svg>'}
 
 /* corner bouquets */
