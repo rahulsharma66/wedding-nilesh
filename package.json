@@ -1,0 +1,8 @@
+{
+  "name": "wedding-nilesh",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mongodb": "^6.12.0"
+  }
+}

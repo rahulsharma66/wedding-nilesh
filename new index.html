@@ -4685,9 +4685,8 @@ const audio = $("backgroundMusic");
    Put the web address that accepts a POST of {name, message, sentAt} below,
    or replace the body of saveBlessing with your database's own save call.
    It must throw an error if saving fails, so the guest is asked to try again. */
-window.blessingEndpoint = "";
+window.blessingEndpoint = "/api/blessing";
 window.saveBlessing = async function (blessing) {
-    if (!window.blessingEndpoint) { console.warn("No database connected: this blessing was not sent to anyone."); return; }
     const response = await fetch(window.blessingEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(blessing) });
     if (!response.ok) throw new Error("Saving the blessing failed: " + response.status);
 };
