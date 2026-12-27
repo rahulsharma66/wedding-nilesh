@@ -4562,8 +4562,8 @@ const audio = $("backgroundMusic");
 <script id="bloom-script">
 (function(){
  var old=document.querySelector('section.events');
- // Without GSAP, or with reduced motion, the normal event list stays.
- if(!old||!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  // Without GSAP, or with reduced motion / touch phones, the normal event list stays.
+  if(!old||!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches||window.innerWidth<900)return;
  gsap.registerPlugin(ScrollTrigger);
  var el=function(c,h){var d=document.createElement('div');d.className=c;if(h)d.innerHTML=h;return d;};
  var cards=[].slice.call(old.querySelectorAll('.event')),n=cards.length,dots='';
